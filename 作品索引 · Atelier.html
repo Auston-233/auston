@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>作品索引 · Atelier Index</title>
+		<link rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+		<style>
+			:root {
+				--bg: #f2eee6;
+				--ink: #1d1b19;
+				--sub: #857f74;
+				--line: #dcd5c8;
+				--accent: #c4452d;
+				--cl1: 84%;
+				--cl2: 76%;
+				--cl3: 90%;
+				--serif: "Cormorant Garamond", "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+				--mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+				color-scheme: light;
+				box-sizing: border-box;
+				padding-top: env(safe-area-inset-top, 0px);
+				padding-bottom: env(safe-area-inset-bottom, 0px)
+			}
+
+			@media (prefers-color-scheme:dark) {
+				:root:not([data-theme="light"]) {
+					--bg: #141311;
+					--ink: #ece7dc;
+					--sub: #8d877b;
+					--line: #2a2823;
+					--accent: #ff7a5c;
+					--cl1: 32%;
+					--cl2: 26%;
+					--cl3: 19%;
+					color-scheme: dark
+				}
+			}
+
+			:root[data-theme="dark"] {
+				--bg: #141311;
+				--ink: #ece7dc;
+				--sub: #8d877b;
+				--line: #2a2823;
+				--accent: #ff7a5c;
+				--cl1: 32%;
+				--cl2: 26%;
+				--cl3: 19%;
+				color-scheme: dark
+			}
+
+			* {
+				box-sizing: border-box
+			}
+
+			html {
+				scroll-behavior: smooth;
+				scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 70px)
+			}
+
+			body {
+				margin: 0;
+				min-height: 100vh;
+				background: var(--bg);
+				color: var(--ink);
+				font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+				-webkit-font-smoothing: antialiased
+			}
+
+			body::before {
+				content: "";
+				position: fixed;
+				inset: 0 0 auto;
+				height: env(safe-area-inset-top, 0px);
+				background: var(--bg);
+				z-index: 30
+			}
+
+			.wrap {
+				max-width: 1180px;
+				margin: 0 auto;
+				padding: 0 28px
+			}
+
+			.top {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				padding: 26px 0
+			}
+
+			.brand {
+				font-family: var(--serif);
+				font-size: 22px;
+				font-style: italic;
+				letter-spacing: .06em
+			}
+
+			.brand i {
+				display: inline-block;
+				width: 9px;
+				height: 9px;
+				border-radius: 50%;
+				background: var(--accent);
+				margin-right: 9px
+			}
+
+			.tbtn {
+				border: none;
+				background: none;
+				color: var(--sub);
+				font: inherit;
+				font-size: 12px;
+				letter-spacing: .2em;
+				cursor: pointer;
+				padding: 4px 0;
+				border-bottom: 1px solid transparent;
+				transition: .2s
+			}
+
+			.tbtn:hover {
+				color: var(--accent);
+				border-color: var(--accent)
+			}
+
+			.hero {
+				padding: 34px 0 40px;
+				border-bottom: 1px solid var(--line)
+			}
+
+			.hero small {
+				font-family: var(--mono);
+				font-size: 12px;
+				letter-spacing: .24em;
+				color: var(--sub)
+			}
+
+			.hero h1 {
+				margin: 14px 0 0;
+				font-family: var(--serif);
+				font-weight: 500;
+				font-size: clamp(46px, 9vw, 112px);
+				line-height: 1;
+				letter-spacing: .02em
+			}
+
+			.hero h1 em {
+				color: var(--accent);
+				font-style: italic
+			}
+
+			.hero p {
+				margin: 18px 0 0;
+				color: var(--sub);
+				font-size: 15px;
+				letter-spacing: .14em
+			}
+
+			.ctrl {
+				position: sticky;
+				top: env(safe-area-inset-top, 0px);
+				z-index: 20;
+				display: flex;
+				gap: 18px;
+				align-items: center;
+				justify-content: space-between;
+				flex-wrap: wrap;
+				margin: 0 -28px;
+				padding: 14px 28px;
+				background: color-mix(in srgb, var(--bg) 88%, transparent);
+				backdrop-filter: blur(10px);
+				-webkit-backdrop-filter: blur(10px);
+				border-bottom: 1px solid var(--line)
+			}
+
+			.tabs {
+				display: flex;
+				gap: 6px 22px;
+				overflow-x: auto;
+				scrollbar-width: none
+			}
+
+			.tabs::-webkit-scrollbar {
+				display: none
+			}
+
+			.tab {
+				flex: none;
+				border: none;
+				background: none;
+				color: var(--sub);
+				font: inherit;
+				font-size: 14px;
+				letter-spacing: .12em;
+				padding: 4px 0;
+				cursor: pointer;
+				border-bottom: 1px solid transparent;
+				transition: .2s
+			}
+
+			.tab:hover {
+				color: var(--ink)
+			}
+
+			.tab.on {
+				color: var(--ink);
+				border-color: var(--accent)
+			}
+
+			.sr {
+				display: flex;
+				align-items: center;
+				gap: 14px
+			}
+
+			.sr input {
+				width: 170px;
+				border: none;
+				border-bottom: 1px solid var(--line);
+				background: none;
+				color: var(--ink);
+				font: inherit;
+				font-size: 14px;
+				padding: 4px 2px;
+				outline: none;
+				transition: border-color .2s
+			}
+
+			.sr input:focus {
+				border-color: var(--accent)
+			}
+
+			.sr input::placeholder {
+				color: var(--sub);
+				opacity: .7
+			}
+
+			.cnt {
+				font-family: var(--mono);
+				font-size: 12px;
+				color: var(--sub);
+				letter-spacing: .1em;
+				white-space: nowrap
+			}
+
+			.main {
+				display: grid;
+				grid-template-columns: 1fr;
+				gap: 50px;
+				padding-bottom: 60px
+			}
+
+			@media (min-width:900px) {
+				.main {
+					grid-template-columns: 1fr 380px
+				}
+			}
+
+			.row {
+				display: grid;
+				grid-template-columns: 52px 1fr auto 28px;
+				align-items: center;
+				gap: 16px;
+				padding: 20px 4px;
+				border-bottom: 1px solid var(--line);
+				color: inherit;
+				text-decoration: none;
+				transition: padding .35s cubic-bezier(.2, .7, .2, 1), background .3s;
+				animation: in .5s both
+			}
+
+			.row:hover,
+			.row:focus-visible {
+				padding-left: 16px;
+				outline: none
+			}
+
+			.num {
+				font-family: var(--mono);
+				font-size: 12px;
+				color: var(--sub);
+				letter-spacing: .1em
+			}
+
+			.th {
+				display: none;
+				width: 46px;
+				height: 46px;
+				border-radius: 10px;
+				overflow: hidden
+			}
+
+			.th svg {
+				width: 100%;
+				height: 100%;
+				display: block
+			}
+
+			.nm {
+				display: flex;
+				flex-direction: column;
+				gap: 2px;
+				min-width: 0
+			}
+
+			.nm b {
+				font-family: var(--serif);
+				font-weight: 500;
+				font-size: clamp(24px, 3.6vw, 36px);
+				line-height: 1.2;
+				letter-spacing: .02em;
+				transition: color .25s
+			}
+
+			.nm small {
+				font-size: 12px;
+				color: var(--sub);
+				letter-spacing: .14em
+			}
+
+			.row:hover .nm b,
+			.row:focus-visible .nm b {
+				color: var(--accent)
+			}
+
+			.host {
+				font-family: var(--mono);
+				font-size: 12px;
+				color: var(--sub);
+				letter-spacing: .04em
+			}
+
+			.go {
+				font-size: 18px;
+				color: var(--sub);
+				transition: transform .3s, color .3s
+			}
+
+			.row:hover .go {
+				transform: translate(3px, -3px);
+				color: var(--accent)
+			}
+
+			.empty {
+				padding: 70px 0;
+				color: var(--sub);
+				letter-spacing: .14em
+			}
+
+			.pv {
+				display: none
+			}
+
+			@media (min-width:900px) {
+				.pv {
+					display: block;
+					position: sticky;
+					top: calc(env(safe-area-inset-top, 0px) + 90px);
+					align-self: start;
+					padding-top: 20px
+				}
+			}
+
+			.pv .art {
+				aspect-ratio: 4/5;
+				border-radius: 6px;
+				overflow: hidden;
+				box-shadow: 0 24px 50px rgba(30, 20, 10, .18)
+			}
+
+			.pv .art svg {
+				display: block;
+				width: 100%;
+				height: 100%
+			}
+
+			.pv .art.sw {
+				animation: fade .55s
+			}
+
+			.cap {
+				display: flex;
+				justify-content: space-between;
+				align-items: baseline;
+				margin-top: 16px;
+				font-family: var(--mono);
+				font-size: 12px;
+				color: var(--sub);
+				letter-spacing: .08em
+			}
+
+			.cap b {
+				font-family: var(--serif);
+				font-size: 22px;
+				font-weight: 500;
+				color: var(--ink);
+				letter-spacing: .03em
+			}
+
+			@media (max-width:899px) {
+				.th {
+					display: block
+				}
+
+				.row {
+					grid-template-columns: 46px 1fr 20px
+				}
+
+				.num,
+				.host {
+					display: none
+				}
+
+				.nm small::after {
+					content: " · " attr(data-h)
+				}
+
+				.row {
+					padding: 14px 0
+				}
+
+				.sr input {
+					width: 120px
+				}
+			}
+
+			footer {
+				padding: 28px 0 46px;
+				border-top: 1px solid var(--line);
+				color: var(--sub);
+				font-size: 12.5px;
+				letter-spacing: .14em;
+				display: flex;
+				justify-content: space-between;
+				flex-wrap: wrap;
+				gap: 8px
+			}
+
+			@keyframes in {
+				from {
+					opacity: 0;
+					transform: translateY(12px)
+				}
+			}
+
+			@keyframes fade {
+				from {
+					opacity: .2;
+					transform: scale(1.03)
+				}
+			}
+
+			@media (prefers-reduced-motion:reduce) {
+				* {
+					animation: none !important;
+					transition: none !important
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="wrap">
+			<div class="top">
+				<div class="brand"><i></i>Atelier</div><button class="tbtn" id="theme">明 / 暗</button>
+			</div>
+			<section class="hero"><small>INDEX · 2026</small>
+				<h1>作品<em>索引</em></h1>
+				<p>二十五个小站，收于一页</p>
+			</section>
+			<div class="ctrl">
+				<div class="tabs" id="tabs"></div>
+				<div class="sr"><input id="q" type="search" placeholder="搜索…" autocomplete="off"><span class="cnt"
+						id="cnt"></span></div>
+			</div>
+			<div class="main">
+				<div id="list"></div>
+				<aside class="pv" id="pv"></aside>
+			</div>
+			<footer><span>Design by Auston</span><span>Design by Auston</span></footer>
+		</div>
+		<script>
+			var CATS = [
+				["all", "全部"],
+				["ai", "AI"],
+				["3d", "3D 演示"],
+				["tool", "小工具"],
+				["game", "游戏"],
+				["work", "作品"]
+			];
+			// s 子域名（xxx.pages.dev），n 名称，c 分类，t 简述
+			var SITES = [{
+					s: "aitoolab",
+					n: "AI 工具实验室",
+					c: "ai",
+					t: "AI工具聚合平台"
+				},
+				{
+					s: "aishujian",
+					n: "AI 数毽",
+					c: "ai",
+					t: "数毽子（研发中...）"
+				},
+				{
+					s: "aiyingwu",
+					n: "AI 音舞",
+					c: "ai",
+					t: "音乐可视化"
+				},
+				{
+					s: "auhome",
+					n: "屋语",
+					c: "ai",
+					t: "室内家具布局"
+				},
+				{
+					s: "audrone",
+					n: "无人机",
+					c: "3d",
+					t: "无人机飞行模拟"
+				},
+				{
+					s: "hunche",
+					n: "Hunche",
+					c: "3d",
+					t: "婚车展示以及行驶模拟"
+				},
+				{
+					s: "spxshot",
+					n: "猎鹰火箭",
+					c: "3d",
+					t: "发射与回收动画演示"
+				},
+				{
+					s: "dfshot",
+					n: "东风发射车",
+					c: "3d",
+					t: "东风导弹模拟打击"
+				},
+				{
+					s: "aucar",
+					n: "LUMIÈRE",
+					c: "3d",
+					t: "个人汽车设计展示"
+				},
+				{
+					s: "aupipo",
+					n: "Pipo 机器人",
+					c: "3d",
+					t: "Pipo机器人情绪陪玩"
+				},
+				{
+					s: "auball",
+					n: "Sphere",
+					c: "3d",
+					t: "球体大屏演示"
+				},
+				{
+					s: "aushow",
+					n: "DJI Show",
+					c: "3d",
+					t: "无人机表演"
+				},
+				{
+					s: "aimuyu",
+					n: "赛博木鱼",
+					c: "tool",
+					t: "敲木鱼放松"
+				},
+				{
+					s: "shilun",
+					n: "食物转盘",
+					c: "tool",
+					t: "解决不知道吃什么"
+				},
+				{
+					s: "aursb",
+					n: "圣杯",
+					c: "tool",
+					t: "掷杯问卜"
+				},
+				{
+					s: "autouzi",
+					n: "摇骰子",
+					c: "tool",
+					t: "骰子"
+				},
+				{
+					s: "autarot",
+					n: "塔罗",
+					c: "tool",
+					t: "Tarot"
+				},
+				{
+					s: "xzgame",
+					n: "小酌游戏",
+					c: "game",
+					t: "xiaozhuoGame"
+				},
+				{
+					s: "lihuajd",
+					n: "利华",
+					c: "work",
+					t: "利华胶袋业务落地页"
+				},
+				{
+					s: "zennith",
+					n: "Zennith",
+					c: "work",
+					t: "专注呼吸与安静"
+				},
+				{
+					s: "songyan",
+					n: "Songyan",
+					c: "work",
+					t: "眼部放松与健康"
+				},
+				{
+					s: "shunxiang",
+					n: "顺祥",
+					c: "work",
+					t: "顺祥胶袋业务落地页"
+				},
+				{
+					s: "auwb",
+					n: "WB Classic",
+					c: "work",
+					t: "巴菲特经典语录"
+				},
+				{
+					s: "tf580",
+					n: "Tianfu 580",
+					c: "work",
+					t: "公务机展示以及飞行模拟"
+				}
+			];
+			var $ = function(i) {
+					return document.getElementById(i)
+				},
+				cat = "all",
+				kw = "",
+				shown = [];
+
+			function hash(s) {
+				var h = 0;
+				for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+				return h
+			}
+
+			function rng(a) {
+				return function() {
+					a = (a + 0x6D2B79F5) >>> 0;
+					var t = a;
+					t = Math.imul(t ^ t >>> 15, t | 1);
+					t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+					return ((t ^ t >>> 14) >>> 0) / 4294967296
+				}
+			}
+
+			function esc(s) {
+				return s.replace(/[&<>"]/g, function(c) {
+					return {
+						"&": "&amp;",
+						"<": "&lt;",
+						">": "&gt;",
+						'"': "&quot;"
+					} [c]
+				})
+			}
+
+			function art(name, u) {
+				var h = hash(name),
+					r = rng(h),
+					a = h % 360,
+					b = (a + 35 + r() * 60) % 360,
+					c = (a + 170 + r() * 40) % 360,
+					id = "g" + u + h;
+				var col = function(i, hh) {
+					return "hsl(" + Math.round(hh) + " " + (46 + Math.round(r() * 16)) + "% var(--cl" + i + "))"
+				};
+				var s = '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="' + col(
+						3, a) + '"/><stop offset="1" stop-color="' + col(1, b) +
+					'"/></linearGradient></defs><rect width="100" height="100" fill="url(#' + id + ')"/>';
+				for (var i = 0; i < 4; i++) {
+					var x = 10 + r() * 80,
+						y = 10 + r() * 80,
+						z = 10 + r() * 26,
+						k = col(i % 2 ? 2 : 1, i % 2 ? c : b),
+						o = (.5 + r() * .4).toFixed(2),
+						t = Math.floor(r() * 5);
+					if (t === 0) s += '<circle cx="' + x + '" cy="' + y + '" r="' + z + '" fill="' + k + '" opacity="' + o +
+						'"/>';
+					else if (t === 1) s += '<circle cx="' + x + '" cy="' + y + '" r="' + z + '" fill="none" stroke="' + k +
+						'" stroke-width="' + (.8 + r() * 2) + '" opacity="' + o + '"/>';
+					else if (t === 2) s += '<rect x="' + (x - z / 2) + '" y="' + (y - z / 2) + '" width="' + z + '" height="' +
+						z * (.7 + r() * 1.4) + '" rx="' + r() * z / 2 + '" fill="' + k + '" opacity="' + o +
+						'" transform="rotate(' + Math.round(r() * 70 - 35) + ' ' + x + ' ' + y + ')"/>';
+					else if (t === 3) s += '<path d="M' + (x - z) + ' ' + y + 'A' + z + ' ' + z + ' 0 0 1 ' + (x + z) + ' ' + y +
+						'Z" fill="' + k + '" opacity="' + o + '" transform="rotate(' + Math.round(r() * 360) + ' ' + x + ' ' +
+						y + ')"/>';
+					else s += '<path d="M' + x + ' ' + (y - z) + 'L' + x + ' ' + (y + z) + '" stroke="' + k +
+						'" stroke-width="' + (.6 + r() * 1.2) + '" opacity="' + o + '" transform="rotate(' + Math.round(r() *
+							180) + ' ' + x + ' ' + y + ')"/>';
+				}
+				return '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + s + '</svg>';
+			}
+
+			function pad(n) {
+				return n < 10 ? "0" + n : "" + n
+			}
+
+			function prev(i) {
+				var s = shown[i];
+				if (!s) return;
+				var p = $("pv");
+				p.innerHTML = '<div class="art sw">' + art(s.n, "p") + '</div><div class="cap"><b>' + esc(s.n) + '</b><span>' +
+					pad(SITES.indexOf(s) + 1) + ' / ' + SITES.length + '</span></div><div class="cap"><span>' + s.s +
+					'.pages.dev</span><span>' + esc(s.t) + '</span></div>';
+			}
+
+			function tabs() {
+				$("tabs").innerHTML = CATS.map(function(c) {
+					return '<button class="tab' + (c[0] === cat ? ' on' : '') + '" data-c="' + c[0] + '">' + c[1] +
+						'</button>'
+				}).join("")
+			}
+
+			function render() {
+				var k = kw.trim().toLowerCase();
+				shown = SITES.filter(function(s) {
+					return (cat === "all" || s.c === cat) && (!k || (s.n + s.t + s.s).toLowerCase().indexOf(k) >= 0)
+				});
+				$("cnt").textContent = pad(shown.length) + " / " + SITES.length;
+				$("list").innerHTML = shown.length ? shown.map(function(s, i) {
+					return '<a class="row" data-i="' + i + '" href="https://' + s.s +
+						'.pages.dev" target="_blank" rel="noopener noreferrer" style="animation-delay:' + Math.min(i *
+							30, 420) + 'ms"><span class="num">' + pad(SITES.indexOf(s) + 1) +
+						'</span><span class="th">' + art(s.n, "t") + '</span><span class="nm"><b>' + esc(s.n) +
+						'</b><small data-h="' + s.s + '.pages.dev">' + esc(s.t) + '</small></span><span class="host">' +
+						s.s + '.pages.dev</span><span class="go">↗</span></a>';
+				}).join("") : '<div class="empty">没有找到相关站点</div>';
+				if (shown.length) prev(0);
+				else $("pv").innerHTML = "";
+			}
+			$("tabs").addEventListener("click", function(e) {
+				var b = e.target.closest(".tab");
+				if (b) {
+					cat = b.dataset.c;
+					tabs();
+					render()
+				}
+			});
+			$("q").addEventListener("input", function(e) {
+				kw = e.target.value;
+				render()
+			});
+			var cur = -1;
+
+			function hov(e) {
+				var r = e.target.closest(".row");
+				if (!r) return;
+				var i = +r.dataset.i;
+				if (i !== cur) {
+					cur = i;
+					prev(i)
+				}
+			}
+			$("list").addEventListener("mouseover", hov);
+			$("list").addEventListener("focusin", hov);
+			addEventListener("keydown", function(e) {
+				if (e.key === "/" && document.activeElement !== $("q")) {
+					e.preventDefault();
+					$("q").focus()
+				} else if (e.key === "Escape") $("q").blur()
+			});
+			var root = document.documentElement;
+			try {
+				var th = localStorage.getItem("atelier-theme");
+				if (th) root.setAttribute("data-theme", th)
+			} catch (e) {}
+			$("theme").addEventListener("click", function() {
+				var c = root.getAttribute("data-theme"),
+					d = c ? c === "dark" : matchMedia("(prefers-color-scheme:dark)").matches,
+					n = d ? "light" : "dark";
+				root.setAttribute("data-theme", n);
+				try {
+					localStorage.setItem("atelier-theme", n)
+				} catch (e) {}
+			});
+			tabs();
+			render();
+		</script>
+	</body>
+</html>
